@@ -32,18 +32,30 @@ Edit `.env` with your Scalekit configuration:
 SCALEKIT_ENVIRONMENT_URL=https://your-env.scalekit.com
 SCALEKIT_CLIENT_ID=your_client_id_from_scalekit
 SCALEKIT_CLIENT_SECRET=your_client_secret_from_scalekit
+SCALEKIT_RESOURCE_ID=your_resource_id_from_scalekit
 SERVER_BASE_URL=https://your-server-domain.com
 ```
 
 ### 3. Scalekit Setup
 
 1. **Create a Scalekit Account**: Sign up at [Scalekit](https://scalekit.com)
+
 2. **Register Your MCP Server**:
    - Go to your Scalekit dashboard
    - Create a new application
    - Note down your Client ID and Client Secret
-   - Configure redirect URIs for your clients
-3. **Configure Scopes**: Set up the required scopes in your Scalekit application:
+
+3. **Register MCP Server Resource**:
+   - In your Scalekit dashboard, navigate to "Resources" or "MCP Servers"
+   - Click "Register New MCP Server" or "Add Resource"
+   - Fill in your MCP server details:
+     - **Name**: Your MCP server name (e.g., "My FastMCP Server")
+     - **Base URL**: Your server's base URL (e.g., `http://localhost:8000/mcp`)
+     - **Description**: Brief description of your server's functionality
+   - After registration, **copy the Resource ID** from the dashboard
+   - This Resource ID should be used as `SCALEKIT_RESOURCE_ID` in your `.env` file
+
+4. **Configure Scopes**: Set up the required scopes in your Scalekit application:
    - `profile:read`
    - `organizations:read`
    - `resources:read`

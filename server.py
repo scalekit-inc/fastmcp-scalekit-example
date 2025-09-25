@@ -24,12 +24,13 @@ load_dotenv()
 SCALEKIT_ENVIRONMENT_URL = os.getenv("SCALEKIT_ENVIRONMENT_URL", "https://your-env.scalekit.com")
 SCALEKIT_CLIENT_ID = os.getenv("SCALEKIT_CLIENT_ID")
 SCALEKIT_CLIENT_SECRET = os.getenv("SCALEKIT_CLIENT_SECRET")
+SCALEKIT_RESOURCE_ID = os.getenv("SCALEKIT_RESOURCE_ID")
 SERVER_BASE_URL = os.getenv("SERVER_BASE_URL", "https://your-server.com")
 
 # Scalekit OAuth endpoints
 SCALEKIT_JWKS_URI = f"{SCALEKIT_ENVIRONMENT_URL}/keys"
 SCALEKIT_ISSUER = SCALEKIT_ENVIRONMENT_URL
-SCALEKIT_AUTHORIZATION_SERVER = "https://scalekit-aezwkgkuaabb2-dev.scalekit.cloud/resources/res_91803898615955773"
+SCALEKIT_AUTHORIZATION_SERVER = f"{SCALEKIT_ENVIRONMENT_URL}/resources/{SCALEKIT_RESOURCE_ID}"
 
 # Configure JWT token verifier for Scalekit
 token_verifier = JWTVerifier(
@@ -210,8 +211,13 @@ if __name__ == "__main__":
     if not SCALEKIT_CLIENT_SECRET:
         raise ValueError("SCALEKIT_CLIENT_SECRET environment variable is required")
 
+    if not SCALEKIT_RESOURCE_ID:
+        raise ValueError("SCALEKIT_RESOURCE_ID environment variable is required")
+
     print(f"Starting FastMCP server with Scalekit OAuth...")
     print(f"Scalekit Environment: {SCALEKIT_ENVIRONMENT_URL}")
+    print(f"Scalekit Resource ID: {SCALEKIT_RESOURCE_ID}")
+    print(f"Authorization Server: {SCALEKIT_AUTHORIZATION_SERVER}")
     print(f"Server Base URL: {SERVER_BASE_URL}")
 
     # Run the server as HTTP server
