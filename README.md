@@ -15,6 +15,8 @@ This example demonstrates how to build an MCP server using the FastMCP framework
 ### 1. Install Dependencies
 
 ```bash
+git clone https://github.com/scalekit-inc/fastmcp-scalekit-example.git
+cd fastmcp-scalekit-example
 pip install -r requirements.txt
 ```
 
@@ -135,5 +137,5 @@ def your_new_tool(param: str) -> dict:
 ## Resources
 
 - [FastMCP Documentation](https://gofastmcp.com)
-- [Scalekit OAuth Guide](https://docs.scalekit.com/mcp/oauth/)
+- [Scalekit OAuth Guide](https://docs.scalekit.com/authenticate/mcp/quickstart/)
 - [MCP Specification](https://spec.modelcontextprotocol.io/)
